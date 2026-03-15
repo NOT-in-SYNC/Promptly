@@ -1,0 +1,18 @@
+# Environment variables
+.env.local
+.env*.local
+.env
+
+# Dependencies
+node_modules
+
+# Clerk
+/.clerk/
+
+# Next.js
+.next/
+out/
+
+# OS
+.DS_Store
+Thumbs.db

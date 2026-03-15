@@ -1,0 +1,530 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS — CSS Custom Properties
+   ═══════════════════════════════════════════════════ */
+:root {
+  /* Core palette */
+  --bg:           #0A0A0A;
+  --bg-card:      #111111;
+  --bg-card-2:    #161616;
+  --bg-hover:     #1A1A1A;
+  --border:       #1A1A1A;
+  --border-mid:   #1E1E1E;
+  --border-hover: #2A2A2A;
+  --border-glow:  rgba(124, 92, 252, 0.5);
+
+  /* Text */
+  --text-primary:   #F5F5F0;
+  --text-secondary: #AAAAAA;
+  --text-muted:     #888888;
+  --text-dim:       #666666;
+  --text-faint:     #555555;
+
+  /* Accent */
+  --accent:         #7C5CFC;
+  --accent-dark:    #6D28D9;
+  --accent-pink:    #EC4899;
+  --accent-indigo:  #4F46E5;
+  --accent-rgb:     124, 92, 252;
+
+  /* Score colors */
+  --score-low:  #EF4444;
+  --score-mid:  #F59E0B;
+  --score-high: #7C5CFC;
+
+  /* Category colors */
+  --cat-coding:   #3B82F6;
+  --cat-creative: #EC4899;
+  --cat-analysis: #F59E0B;
+  --cat-task:     #10B981;
+  --cat-writing:  #8B5CF6;
+  --cat-other:    #6B7280;
+
+  /* Spacing (8px grid) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+
+  /* Radii */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-2xl: 24px;
+
+  /* Shadows */
+  --shadow-glow: 0 0 60px rgba(124, 92, 252, 0.12);
+  --shadow-glow-strong: 0 0 80px rgba(124, 92, 252, 0.25);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.4), 0 8px 32px rgba(0,0,0,0.3);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+  --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Typography */
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans:    var(--font-geist), system-ui, -apple-system, sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+   ═══════════════════════════════════════════════════ */
+
+/* Animated gradient mesh for hero background */
+@keyframes mesh-drift {
+  0%   { transform: translate(0%, 0%) rotate(0deg); }
+  33%  { transform: translate(3%, -2%) rotate(120deg); }
+  66%  { transform: translate(-2%, 3%) rotate(240deg); }
+  100% { transform: translate(0%, 0%) rotate(360deg); }
+}
+
+@keyframes mesh-drift-2 {
+  0%   { transform: translate(0%, 0%) rotate(0deg); }
+  33%  { transform: translate(-4%, 2%) rotate(-120deg); }
+  66%  { transform: translate(2%, -3%) rotate(-240deg); }
+  100% { transform: translate(0%, 0%) rotate(-360deg); }
+}
+
+/* Animated gradient text (hero "perfected.") */
+@keyframes gradient-pan {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Chevron bounce scroll indicator */
+@keyframes chevron-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%       { transform: translateY(8px); opacity: 1; }
+}
+
+/* Marquee scrolling for testimonials */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Pulse ring for CTA */
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(124, 92, 252, 0.35); }
+  70%  { box-shadow: 0 0 0 12px rgba(124, 92, 252, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 92, 252, 0); }
+}
+
+/* Fade up (page transitions) */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Dashed line draw animation */
+@keyframes dash-draw {
+  from { stroke-dashoffset: 200; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Step connector pulse */
+@keyframes step-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.7; }
+}
+
+/* ═══════════════════════════════════════════════════
+   BASE RESET & GLOBAL STYLES
+   ═══════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(124, 92, 252, 0.3);
+  color: white;
+}
+
+/* ═══════════════════════════════════════════════════
+   CUSTOM SCROLLBAR
+   ═══════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 252, 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 252, 0.6);
+}
+
+/* Minimal scrollbar for textareas specifically */
+textarea::-webkit-scrollbar {
+  width: 2px;
+}
+textarea::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 252, 0.4);
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════
+   GRADIENT MESH BACKGROUND
+   ═══════════════════════════════════════════════════ */
+.gradient-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gradient-mesh::before,
+.gradient-mesh::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* Primary violet orb */
+.gradient-mesh::before {
+  width: 900px;
+  height: 900px;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+  animation: mesh-drift 20s ease-in-out infinite;
+}
+
+/* Secondary indigo orb */
+.gradient-mesh::after {
+  width: 600px;
+  height: 600px;
+  bottom: -100px;
+  right: 10%;
+  background: radial-gradient(circle, rgba(79,70,229,0.1) 0%, transparent 70%);
+  animation: mesh-drift-2 25s ease-in-out infinite;
+}
+
+/* Extra pink orb — rendered via a child div */
+.gradient-mesh-pink {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  bottom: 20%;
+  left: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236,72,153,0.06) 0%, transparent 70%);
+  animation: mesh-drift 30s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+/* Grid overlay — SVG dot/line pattern */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Radial spotlight at center */
+.hero-spotlight {
+  position: absolute;
+  width: 1200px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(124,92,252,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   ANIMATED GRADIENT TEXT
+   ═══════════════════════════════════════════════════ */
+.gradient-text {
+  background: linear-gradient(135deg, #7C5CFC 0%, #EC4899 50%, #7C5CFC 100%);
+  background-size: 200% 200%;
+  animation: gradient-pan 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ═══════════════════════════════════════════════════
+   GRADIENT BORDER CARD
+   ═══════════════════════════════════════════════════ */
+.card-gradient-border {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-mid);
+  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  will-change: transform;
+}
+
+.card-gradient-border:hover {
+  border-color: rgba(124, 92, 252, 0.5);
+  box-shadow: 0 0 32px rgba(124, 92, 252, 0.12), 0 12px 48px rgba(0,0,0,0.4);
+  transform: translateY(-4px);
+}
+
+/* ═══════════════════════════════════════════════════
+   SHIMMER SKELETON
+   ═══════════════════════════════════════════════════ */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.07) 50%,
+    rgba(255,255,255,0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════
+   MARQUEE
+   ═══════════════════════════════════════════════════ */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLL INDICATOR CHEVRON
+   ═══════════════════════════════════════════════════ */
+.scroll-chevron {
+  animation: chevron-bounce 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ═══════════════════════════════════════════════════
+   METRIC BAR
+   ═══════════════════════════════════════════════════ */
+.metric-bar-fill {
+  transition: width 0.8s ease;
+  will-change: width;
+}
+
+/* ═══════════════════════════════════════════════════
+   PULSE RING BUTTON
+   ═══════════════════════════════════════════════════ */
+.btn-pulse {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE FADE-UP TRANSITION
+   ═══════════════════════════════════════════════════ */
+.page-enter {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILS
+   ═══════════════════════════════════════════════════ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  /* Score color utilities */
+  .text-score-low  { color: var(--score-low); }
+  .text-score-mid  { color: var(--score-mid); }
+  .text-score-high { color: var(--score-high); }
+
+  /* Accent halo for inputs */
+  .input-glow:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.2);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   HOVER UTILITIES — for Server Components
+   (no JS event handlers needed)
+   ═══════════════════════════════════════════════════ */
+
+/* Generic muted → primary text link */
+.link-hover {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.link-hover:hover {
+  color: var(--text-primary);
+}
+
+/* Nav link with bg fill on hover */
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  transition: color var(--transition-fast), background var(--transition-fast);
+  display: inline-block;
+}
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Footer link */
+.footer-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+  transition: color var(--transition-fast);
+}
+.footer-link:hover {
+  color: var(--text-primary);
+}
+
+/* History card hover — extends card-gradient-border */
+.history-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  will-change: transform;
+  cursor: default;
+}
+.history-card:hover {
+  border-color: rgba(124, 92, 252, 0.5);
+  box-shadow: 0 0 32px rgba(124, 92, 252, 0.12), 0 12px 48px rgba(0,0,0,0.4);
+  transform: translateY(-4px);
+}
+
+/* Sort select styling (can't use CSS vars in :root attr) */
+.sort-select {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.sort-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(124,92,252,0.15);
+}
+
+/* Back link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 40px;
+  transition: color var(--transition-fast);
+}
+.back-link:hover {
+  color: var(--text-primary);
+}
+
+/* Navbar accent button */
+.nav-btn-accent {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  transition: opacity var(--transition-fast);
+  box-shadow: 0 0 20px rgba(124,92,252,0.35);
+  display: inline-block;
+}
+.nav-btn-accent:hover {
+  opacity: 0.88;
+}
+
+/* Dashboard nav link used in DashboardNav client component */
+.dash-nav-link {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: color 150ms ease, background 150ms ease;
+}
+.dash-nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.04);
+}
+
